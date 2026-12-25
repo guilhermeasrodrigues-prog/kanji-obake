@@ -7,7 +7,8 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || !req.url.startsWith(scope)) return;
-  const page = req.mode === 'navigate';
+  const path = req.url.slice(scope.length).split(/[?#]/)[0];
+  const page = req.mode === 'navigate' && (path === '' || path === 'index.html'); // só a página do jogo; a de privacidade tem a própria cópia
   const key = page ? scope : req;
   const fresh = () => fetch(req).then((r) => {
     if (!r.ok) return r;
