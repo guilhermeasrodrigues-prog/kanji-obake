@@ -79,6 +79,9 @@ button { font: inherit; color: inherit; }
 .lvl:not(:disabled):active { transform: scale(.98); }
 .big-btn { min-height: 48px; padding: 0 22px; border-radius: 24px; border: 1px solid var(--glass-line); background: var(--glass); cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
 .big-btn.primary { background: #c0392b; border-color: #e0584a; }
+/* vídeo premiado: dourado e com o sinal de play, para ninguém tocar por engano */
+.big-btn.video { background: #6b4a12; border-color: #d9a441; }
+.big-btn.video::before { content: ''; flex: none; border-left: 11px solid #ffd98a; border-block: 7px solid transparent; }
 
 /* ---------- avisos e diálogos ---------- */
 #toast { position: fixed; left: 50%; bottom: 150px; transform: translateX(-50%); background: rgba(0,0,0,.78); padding: 8px 16px; border-radius: 18px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; }
@@ -432,6 +435,8 @@ body.paused #teaser { display: none; }
 
 /* ---------- botões discretos, código do progresso ---------- */
 .link-btn { align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #ffb3a8; font-size: 14px; text-decoration: underline; cursor: pointer; }
+a.link-btn { display: flex; align-items: center; }
+#adPrivacy { text-align: left; }
 .code-box { width: 100%; min-height: 72px; resize: none; border-radius: 10px; border: 1px solid var(--glass-line); background: rgba(255,255,255,.08); color: #fff; font: 13px/1.4 ui-monospace, monospace; padding: 8px 10px; word-break: break-all; }
 #dlgCode .big-btn { flex: none; }
 .dlg .btns .big-btn, .dlg .box > .big-btn, .pause-more .big-btn, #btnResume { justify-content: center; text-align: center; }
@@ -558,6 +563,7 @@ body[data-screen="game"] #app { max-width: none; }
 .tile.lifted { z-index: 9999 !important; cursor: grabbing; }
 .tile.lifted .peb { filter: drop-shadow(0 16px 10px rgba(0,0,0,.55)) brightness(1.06); }
 .tile.hint .peb { animation: hintPulse .8s ease-in-out 3; }
+.tile.hint.long .peb { animation-iteration-count: 7; }
 @keyframes hintPulse { 50% { filter: drop-shadow(0 0 3px #7fe0ff) drop-shadow(0 0 8px #7fe0ff) brightness(1.1); } }
 .tile.shake { animation: shake .35s; }
 .tile.bad .peb { filter: drop-shadow(0 0 3px #ff4a4a) drop-shadow(0 0 6px #ff4a4a); }
@@ -752,7 +758,7 @@ body.terror .fmsg .fr { color: #f0e4cf; }
 
 <!-- Diálogos -->
 <div class="dlg" id="dlgWin"><div class="box glass"><h2 id="winTitle"></h2><p id="winNote" hidden></p><div class="rows" id="winRows"></div><div class="btns"><button class="big-btn primary" id="btnNext" type="button"><span id="btnNextLabel"></span></button><button class="big-btn" id="btnWinMenu" type="button"><span data-t="menu"></span></button></div></div></div>
-<div class="dlg" id="dlgStuck"><div class="box glass"><h2 data-t="stuckTitle"></h2><p id="stuckText"></p><div class="btns"><button class="big-btn primary" id="btnStuckShuffle" type="button"><span data-t="shuffleCost"></span></button><button class="big-btn" id="btnStuckUndo" type="button"><span data-t="undo"></span></button><button class="big-btn" id="btnStuckRestart" type="button"><span data-t="restart"></span></button><button class="big-btn" id="btnStuckMenu" type="button"><span data-t="quit"></span></button></div></div></div>
+<div class="dlg" id="dlgStuck"><div class="box glass"><h2 data-t="stuckTitle"></h2><p id="stuckText"></p><div class="btns"><button class="big-btn video" id="btnStuckVideo" type="button" hidden><span data-t="adShuffle"></span></button><button class="big-btn primary" id="btnStuckShuffle" type="button"><span data-t="shuffleCost"></span></button><button class="big-btn" id="btnStuckUndo" type="button"><span data-t="undo"></span></button><button class="big-btn" id="btnStuckRestart" type="button"><span data-t="restart"></span></button><button class="big-btn" id="btnStuckMenu" type="button"><span data-t="quit"></span></button></div></div></div>
 <div class="dlg" id="dlgScreens"><div class="box glass scr-box"><h2 id="scrTitle"></h2><p class="scr-hint" data-t="scrHint"></p><div class="scr-grid" id="scrGrid"></div><div class="btns"><button class="big-btn primary" id="scrGo" type="button"><span id="scrGoLabel"></span></button><button class="big-btn" id="scrClose" type="button"><span data-t="back"></span></button></div></div></div>
 <div class="dlg" id="dlgPause"><div class="box glass pause-box"><h2 data-t="pausedTitle"></h2><p data-t="pausedText"></p><button class="big-btn primary" id="btnResume" type="button"><span data-t="resume"></span></button><div class="pause-more"><button class="big-btn" id="pauseRestart" type="button"><span data-t="restart"></span></button><button class="big-btn" id="pauseQuit" type="button"><span data-t="quit"></span></button><button class="big-btn" id="pauseSettings" type="button"><span data-t="settings"></span></button><button class="big-btn" id="pauseRank" type="button"><span data-t="ranking"></span></button></div></div></div>
 <div class="dlg" id="dlgPlayer"><div class="box glass player-box"><div class="pl-head"><div class="pl-av" id="plAv"></div><div><h2 id="plNick"></h2><p class="pl-sub" id="plSub"></p></div></div><div class="stat-grid" id="plStats"></div><h3 class="pl-h" data-t="medals"></h3><div class="pl-medals" id="plMedals"></div><p class="av-note" id="plNote" role="status"></p><button class="link-btn" id="plReport" type="button" hidden><span data-t="report"></span></button><button class="big-btn primary" id="plOk" type="button"><span data-t="ok"></span></button></div></div>
@@ -811,12 +817,15 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     <div class="field"><button class="big-btn" id="btnAddWidget" type="button"><span data-t="addWidget"></span></button></div>
   </section>
   <section class="set-group" data-g="about" hidden><h3 class="set-h"><button class="set-back" type="button" data-setback data-ta="back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span data-t="grpAbout"></span></h3>
+    <a class="link-btn" id="privacyLink" href="https://guilhermeasrodrigues-prog.github.io/kanji-obake/privacidade.html" target="_blank" rel="noopener"><span data-t="privacy"></span></a>
+    <button class="link-btn" id="adPrivacy" type="button" hidden><span data-t="adPrivacy"></span></button>
     <small class="credit" data-t="credits"></small>
   </section>
   <button class="big-btn primary" id="closeSettings" type="button"><span data-t="back"></span></button>
 </div></div>
 
-<div class="dlg" id="dlgAsk"><div class="box glass"><h2 id="askTitle"></h2><p id="askText"></p><div class="btns"><button class="big-btn primary" id="askYes" type="button"><span></span></button><button class="big-btn" id="askNo" type="button"><span data-t="cancel"></span></button></div></div></div>
+<div class="dlg" id="dlgAd"><div class="box glass"><h2 data-t="adOpening"></h2><p data-t="adOpeningText"></p></div></div>
+<div class="dlg" id="dlgAsk"><div class="box glass"><h2 id="askTitle"></h2><p id="askText"></p><div class="btns"><button class="big-btn video" id="askVideo" type="button" hidden><span></span></button><button class="big-btn primary" id="askYes" type="button"><span></span></button><button class="big-btn" id="askNo" type="button"><span data-t="cancel"></span></button></div></div></div>
 
 <script>
 /*
@@ -4864,6 +4873,7 @@ body.terror .fmsg .fr { color: #f0e4cf; }
   const T = {
     pt: {
       ariaMusic: 'Ligar ou desligar a música', ariaTrack: 'Trocar a música', ariaPause: 'Pausar o jogo', ariaBoard: 'Tabuleiro', cancel: 'Cancelar', quit: 'Sair para o menu', tryAgain: 'Tentar de novo', hintsUsed: 'Dicas usadas', shuffleAsk: 'Custa 30 pontos e zera a sequência de acertos. Depois não dá para desfazer as jogadas anteriores.', restartAsk: 'A tela começa do zero, com outras peças. Os pontos desta tela se perdem.', rankOpt: 'Participar do ranking', rankOptNote: 'Desligado, seus pontos ficam só neste aparelho.', accWeb: 'O login com Google só funciona no app Android. Aqui, use o código do progresso para levar tudo para outro aparelho.', accExpired: 'Sua entrada no Google venceu. Entre de novo para continuar salvando. Seu progresso está guardado neste celular.', accLast: 'Último salvamento: {h}.', accSaving: 'Salvando…', accOffline: 'Ainda não foi salvo: sem internet. Seu progresso está guardado neste celular e vai para a conta depois.', accDenied: 'Ainda não foi salvo: o servidor recusou. Seu progresso está guardado neste celular.', accFailSave: 'Ainda não foi salvo na conta. Seu progresso está guardado neste celular; vou tentar de novo.', delOpen: 'Apagar meus dados da internet', delTitle: 'Apagar seus dados da internet?', delText: 'Apaga para sempre a sua linha do ranking, o progresso salvo na conta e o seu login do jogo. O progresso deste aparelho continua aqui.', delYes: 'Apagar para sempre', delDoing: 'Apagando…', delDone: 'Pronto: seus dados foram apagados da internet. O ranking ficou desligado (você pode ligar de novo em Configurações → Jogo).', delFail: 'Não deu para apagar agora. Confira a internet e tente de novo.', delOther: 'Você escolheu outra conta Google. Nada foi apagado.', codeOpen: 'Código do progresso', codeTitle: 'Levar o progresso para outro aparelho', codeText: 'Copie este código e guarde num lugar seguro, ou cole no outro aparelho.', codeText2: 'Já tem um código? Cole aqui. Ele é somado ao progresso deste aparelho.', codeCopy: 'Copiar o código', codeUse: 'Usar este código', codeCopied: 'Código copiado ✓', codeCopyHand: 'Não consegui copiar. Selecione o código e copie.', codeBad: 'Este código não está completo. Copie de novo, do começo ao fim.', codeDone: 'Progresso juntado ✓', nickBad: 'Escolha outro apelido: sem palavrão, e-mail, telefone ou link.', report: 'Denunciar apelido', nickHidden: 'Você não vai mais ver este apelido.', nickReported: 'Denúncia enviada. Você não vai mais ver este apelido.', remBlocked: 'O celular não deixou o jogo mandar notificações. Libere em Configurações do Android → Apps → 漢字お化け → Notificações e tente de novo.',
+      adHint: 'Ver vídeo: dica grátis', adShuffle: 'Ver vídeo: embaralhar grátis', hintAsk: 'A dica custa 15 pontos e zera a sequência de acertos. Com o vídeo, ela não custa nada.', hintCost: 'Usar dica (−15)', adOpening: 'Só um instante…', adOpeningText: 'O jogo fica pausado até você voltar.', adFailed: 'O vídeo não está disponível agora. Tente mais tarde.', adClosed: 'O vídeo foi fechado antes do fim, então não valeu o prêmio.', privacy: 'Política de privacidade', adPrivacy: 'Opções de privacidade dos anúncios',
       grpSound: 'Som', grpImage: 'Imagem', grpLang: 'Idioma e peças', grpGame: 'Jogo', grpPhone: 'Notificações', grpAbout: 'Sobre', 
       tutSun: 'sol',
       tutSkip: 'Pular', tutBack: 'Voltar', tutNext: 'Próximo', tutGo: 'Vamos jogar!', tutAgain: 'Ver o tutorial de novo',
@@ -4908,6 +4918,7 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     },
     en: {
       ariaMusic: 'Turn music on or off', ariaTrack: 'Change track', ariaPause: 'Pause game', ariaBoard: 'Board', cancel: 'Cancel', quit: 'Quit to menu', tryAgain: 'Try again', hintsUsed: 'Hints used', shuffleAsk: 'It costs 30 points and resets your streak. You won’t be able to undo earlier moves.', restartAsk: 'The board starts over with different stones. You lose the points from this board.', rankOpt: 'Join the ranking', rankOptNote: 'When off, your points stay on this device.', accWeb: 'Google sign-in only works in the Android app. Here, use the progress code to take everything to another device.', accExpired: 'Your Google sign-in has expired. Sign in again to keep saving. Your progress is safe on this phone.', accLast: 'Last saved: {h}.', accSaving: 'Saving…', accOffline: 'Not saved yet: no connection. Your progress is safe on this phone and will go to your account later.', accDenied: 'Not saved yet: the server refused. Your progress is safe on this phone.', accFailSave: 'Not saved to your account yet. Your progress is safe on this phone; I’ll try again.', delOpen: 'Delete my online data', delTitle: 'Delete your online data?', delText: 'This permanently deletes your ranking entry, the progress saved to your account and your game login. The progress on this device stays here.', delYes: 'Delete forever', delDoing: 'Deleting…', delDone: 'Done: your online data has been deleted. The ranking is now off (you can turn it back on in Settings → Game).', delFail: 'Could not delete right now. Check your connection and try again.', delOther: 'You picked a different Google account. Nothing was deleted.', codeOpen: 'Progress code', codeTitle: 'Take your progress to another device', codeText: 'Copy this code and keep it somewhere safe, or paste it on the other device.', codeText2: 'Already have a code? Paste it here. It is added to the progress on this device.', codeCopy: 'Copy the code', codeUse: 'Use this code', codeCopied: 'Code copied ✓', codeCopyHand: 'Could not copy. Select the code and copy it.', codeBad: 'This code is not complete. Copy it again from start to end.', codeDone: 'Progress added ✓', nickBad: 'Pick another nickname: no swearing, email, phone number or link.', report: 'Report nickname', nickHidden: 'You won’t see this nickname anymore.', nickReported: 'Report sent. You won’t see this nickname anymore.', remBlocked: 'Your phone did not allow the game to send notifications. Allow them in Android Settings → Apps → 漢字お化け → Notifications and try again.',
+      adHint: 'Watch a video: free hint', adShuffle: 'Watch a video: free shuffle', hintAsk: 'A hint costs 15 points and resets your streak. With the video, it’s free.', hintCost: 'Use hint (−15)', adOpening: 'Just a moment…', adOpeningText: 'The game stays paused until you come back.', adFailed: 'The video isn’t available right now. Try again later.', adClosed: 'The video was closed before the end, so there’s no reward.', privacy: 'Privacy policy', adPrivacy: 'Ad privacy options',
       grpSound: 'Sound', grpImage: 'Picture', grpLang: 'Language and stones', grpGame: 'Game', grpPhone: 'Notifications', grpAbout: 'About', 
       tutSun: 'sun',
       tutSkip: 'Skip', tutBack: 'Back', tutNext: 'Next', tutGo: 'Let’s play!', tutAgain: 'Watch the tutorial again',
@@ -4952,6 +4963,7 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     },
     zh: {
       ariaMusic: '打开或关闭音乐', ariaTrack: '切换音乐', ariaPause: '暂停游戏', ariaBoard: '棋盘', cancel: '取消', quit: '退出到菜单', tryAgain: '再试一次', hintsUsed: '使用的提示', shuffleAsk: '会扣30分，并清零连击。洗牌后不能再撤销之前的操作。', restartAsk: '本关会用新的石头重新开始，本关的分数会丢失。', rankOpt: '参加排行榜', rankOptNote: '关闭后，分数只保存在这台设备上。', accWeb: 'Google 登录只能在安卓应用中使用。在这里，请用进度代码把进度带到其他设备。', accExpired: 'Google 登录已过期，请重新登录以继续保存。你的进度仍保存在这台手机上。', accLast: '上次保存：{h}。', accSaving: '正在保存…', accOffline: '尚未保存：没有网络。进度已保存在这台手机上，稍后会同步到账号。', accDenied: '尚未保存：服务器拒绝了请求。进度仍保存在这台手机上。', accFailSave: '尚未保存到账号。进度仍保存在这台手机上，稍后会再试。', delOpen: '删除我的在线数据', delTitle: '要删除你的在线数据吗？', delText: '将永久删除你的排行榜记录、账号中保存的进度和游戏登录信息。这台设备上的进度会保留。', delYes: '永久删除', delDoing: '正在删除…', delDone: '完成：你的在线数据已删除。排行榜已关闭（可以在“设置 → 游戏”中重新打开）。', delFail: '暂时无法删除，请检查网络后重试。', delOther: '你选择了另一个 Google 账号，没有删除任何数据。', codeOpen: '进度代码', codeTitle: '把进度带到其他设备', codeText: '复制这段代码并妥善保存，或粘贴到另一台设备上。', codeText2: '已经有代码？粘贴到这里，会与这台设备的进度合并。', codeCopy: '复制代码', codeUse: '使用这段代码', codeCopied: '代码已复制 ✓', codeCopyHand: '无法复制，请手动选择并复制。', codeBad: '代码不完整，请从头到尾重新复制。', codeDone: '进度已合并 ✓', nickBad: '请换一个昵称：不能包含脏话、邮箱、电话或链接。', report: '举报昵称', nickHidden: '你不会再看到这个昵称。', nickReported: '举报已发送。你不会再看到这个昵称。', remBlocked: '手机没有允许游戏发送通知。请在安卓“设置 → 应用 → 漢字お化け → 通知”中允许，然后再试。',
+      adHint: '看视频：免费提示', adShuffle: '看视频：免费洗牌', hintAsk: '提示会扣15分，并清零连击。看视频则完全免费。', hintCost: '使用提示（−15）', adOpening: '请稍等…', adOpeningText: '你回来之前，游戏会一直暂停。', adFailed: '视频暂时无法播放，请稍后再试。', adClosed: '视频没有看完，因此没有奖励。', privacy: '隐私政策', adPrivacy: '广告隐私选项',
       grpSound: '声音', grpImage: '画面', grpLang: '语言和石头', grpGame: '游戏', grpPhone: '通知', grpAbout: '关于', 
       tutSun: '太阳',
       tutSkip: '跳过', tutBack: '上一步', tutNext: '下一步', tutGo: '开始游戏！', tutAgain: '再看一次教程',
@@ -5260,16 +5272,17 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     return true;
   }
 
-  function hint(g) {
+  // free: ganha com um vídeo; não custa pontos nem a sequência
+  function hint(g, free) {
     const pairs = availablePairs(g);
     if (!pairs.length) return null;
-    g.hintsUsed++; g.streak = 0;
-    g.score = Math.max(0, g.score - SCORE.hint);
+    g.hintsUsed++;
+    if (!free) { g.streak = 0; g.score = Math.max(0, g.score - SCORE.hint); }
     return pairs[Math.floor(g.rand() * pairs.length)];
   }
 
   // Embaralha as peças restantes mantendo solução garantida.
-  function reshuffle(g) {
+  function reshuffle(g, free) {
     const rest = present(g);
     let order = removalOrder(rest, g.rand), moved = null;
     if (!order) {
@@ -5289,8 +5302,8 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     Object.values(bySet).forEach((b) => b.k.forEach((k, i) => contentPairs.push([k, b.c[i]])));
     if (moved) g.tiles.forEach((t) => { t.removed = !moved.has(t); });
     placePairs(order, contentPairs, g.rand);
-    g.shuffles++; g.streak = 0;
-    g.score = Math.max(0, g.score - SCORE.shuffle);
+    g.shuffles++;
+    if (!free) { g.streak = 0; g.score = Math.max(0, g.score - SCORE.shuffle); }
     g.history = []; // posições mudaram: desfazer não volta antes do embaralhamento
     return true;
   }
@@ -5884,6 +5897,65 @@ body.terror .fmsg .fr { color: #f0e4cf; }
 </script>
 <script>
 /*
+ * 漢字お化け — quando mostrar anúncios (só no app Android; o site não tem anúncios).
+ * Quem conversa com a AdMob é android-extra/java/GhostAds.java. Aqui ficam as regras:
+ *  - vídeo premiado: só quando a pessoa escolhe, em troca de uma dica ou de um embaralhar sem custo;
+ *  - anúncio entre telas: no máximo um a cada EVERY telas concluídas, depois do resultado;
+ *  - nada de anúncio no Santuário, na tela de recuperação nem na primeira tela de quem acabou de chegar.
+ */
+(function (root) {
+  const EVERY = 4;
+  const OPENING = 10000; // o anúncio que não abrir neste tempo é deixado de lado
+  const KEY = 'ko.adBoards'; // telas concluídas desde o último anúncio
+  const plugin = () => root.Capacitor && root.Capacitor.Plugins && root.Capacitor.Plugins.GhostAds;
+  const count = () => { try { return Math.max(0, parseInt(localStorage.getItem(KEY), 10) || 0); } catch (e) { return 0; } };
+  const setCount = (n) => { try { localStorage.setItem(KEY, String(n)); } catch (e) { /* sem armazenamento */ } };
+  let ready = { rewarded: false, interstitial: false, privacy: false }, away = false;
+
+  const ads = {
+    EVERY,
+    onchange: null, // a tela se atualiza quando um anúncio fica pronto
+    get privacy() { return ready.privacy; },
+    get canReward() { return !!plugin() && ready.rewarded; },
+    // Pede o consentimento (na primeira vez) e deixa os anúncios carregados. Pode ser chamado à vontade.
+    prepare() {
+      const g = plugin(); if (!g) return;
+      Promise.resolve(g.prepare({ interstitial: count() >= EVERY - 2 })).catch(() => {});
+    },
+    status(s) { ready = Object.assign({}, ready, s); if (ads.onchange) ads.onchange(); }, // chamado pelo Android
+    away(on) { if (on) away = true; },
+    boardDone() { if (plugin()) setCount(count() + 1); },
+    // Mostra o vídeo premiado. Devolve 'earned', 'closed' (fechou antes do fim) ou 'failed'.
+    async reward() {
+      const r = await show('rewarded');
+      if (r.earned) setCount(0); // quem viu um vídeo não vê outro anúncio logo depois
+      return r.earned ? 'earned' : r.shown ? 'closed' : 'failed';
+    },
+    // Já é hora do anúncio entre telas, e ele está pronto?
+    get due() { return !!plugin() && ready.interstitial && count() >= EVERY; },
+    // Sempre termina: se o anúncio não abrir, o jogo segue direto.
+    async between() {
+      const r = await show('interstitial');
+      if (r.shown) setCount(0);
+    },
+    async showPrivacy() { try { await plugin().privacy(); } catch (e) { /* sem internet */ } },
+  };
+
+  async function show(kind) {
+    ready[kind] = false; away = false;
+    let timer = 0;
+    // se o anúncio abriu, o Android avisou que o jogo saiu da frente: aí espera a volta sem prazo
+    const late = new Promise((res) => { timer = setInterval(() => { if (!away) res({ shown: false, earned: false }); }, OPENING); });
+    try { return await Promise.race([plugin().show({ kind }), late]) || {}; } catch (e) { return {}; } finally { clearInterval(timer); }
+  }
+
+  root.OK = root.OK || {};
+  root.OK.ads = ads;
+})(window);
+
+</script>
+<script>
+/*
  * 漢字お化け — desenho do tabuleiro: tamanho das peças, letras e posições.
  * As regras ficam em src/js/engine.js, os formatos em src/js/layouts.js, as pedras em src/js/stones.js e as
  * separações de palavras em src/data/breaks.js.
@@ -6215,7 +6287,7 @@ body.terror .fmsg .fr { color: #f0e4cf; }
 <script>
 /* 漢字お化け — interface do jogo */
 (function () {
-  const { engine: E, board: B, DATA, I18N, icon, ART, stones: ST, progress: P, BGS, audio: A, ghost: G, rank: R, names: NM, LAYOUT_CYCLE } = window.OK;
+  const { engine: E, board: B, DATA, I18N, icon, ART, stones: ST, progress: P, BGS, audio: A, ghost: G, rank: R, names: NM, ads: ADS, LAYOUT_CYCLE } = window.OK;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -6348,8 +6420,10 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     game = null; selected = null; pausedAt = 0; rankFromPause = false;
     leaveTerror();
   }
-  function goHome() { leaveGame(); renderHome(); show('home'); A.play('garden'); }
-  function goLevels() { leaveGame(); renderHome(); openLevels(); A.play('garden'); }
+  // Prepara os anúncios só para quem já concluiu a primeira tela (o pedido de consentimento não aparece logo na chegada)
+  function warmAds() { if (profile.screensDone > 0) ADS.prepare(); }
+  function goHome() { leaveGame(); renderHome(); show('home'); A.play('garden'); warmAds(); }
+  function goLevels() { leaveGame(); renderHome(); openLevels(); A.play('garden'); warmAds(); }
 
   // ---------- jogo ----------
   let game = null, cur = null, selected = null, timerId = null;
@@ -6747,7 +6821,9 @@ body.terror .fmsg .fr { color: #f0e4cf; }
   });
   // Pergunta de sim ou não. Devolve true só quando a pessoa confirma.
   let answer = null;
-  function ask(title, text, yes) {
+  // Com `video`, oferece também o vídeo premiado e devolve 'video' quando ele é o escolhido.
+  function ask(title, text, yes, video) {
+    $('askVideo').hidden = !video; $('askVideo').firstElementChild.textContent = video || '';
     $('askTitle').textContent = title; $('askText').textContent = text; $('askYes').firstElementChild.textContent = yes;
     open('dlgAsk');
     return new Promise((res) => { answer = (v) => { answer = null; close('dlgAsk'); res(v); }; });
@@ -6761,6 +6837,7 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     winFail = ev.length && ev[0].type === 'recoveryFail' ? ev.shift().item : null;
     winEvents = ev;
     if (!cur.replay && !winFail) R.submit(profile, P);
+    ADS.boardDone(); if (profile.screensDone > 1) ADS.prepare();
     return [];
   }
   let winEvents = [];
@@ -6780,14 +6857,33 @@ body.terror .fmsg .fr { color: #f0e4cf; }
   const winFail0 = () => ({ e: winFail.errors, max: winFail.max });
   function showStuck() {
     $('stuckText').textContent = t('stuckText');
-    $('btnStuckShuffle').disabled = false;
+    $('btnStuckShuffle').disabled = false; paintAds();
     $('btnStuckUndo').disabled = !game.history.length;
     open('dlgStuck');
   }
-  function doShuffle() {
-    if (!E.reshuffle(game)) { toast(t('noShuffle')); return false; }
-    if (!cur.replay) { P.breakStreak(profile); saveProfile(); }
+  function doShuffle(free) {
+    if (!E.reshuffle(game, free)) { toast(t('noShuffle')); return false; }
+    if (!cur.replay && !free) { P.breakStreak(profile); saveProfile(); }
     selected = null; renderBoard(); saveRun(); return true;
+  }
+
+  // ---------- anúncios (regras em src/js/ads.js) ----------
+  const adsHere = () => !!cur && !cur.special && !cur.recovery; // Santuário e recuperação ficam sem anúncio
+  const canVideo = () => adsHere() && ADS.canReward;
+  function paintAds() { $('btnStuckVideo').hidden = !canVideo(); $('adPrivacy').hidden = !ADS.privacy; }
+  ADS.onchange = paintAds;
+  // Passa o vídeo e devolve true se a pessoa ganhou o prêmio. O aviso aberto deixa o relógio parado.
+  async function watchVideo() {
+    const g = game; open('dlgAd');
+    const r = await ADS.reward();
+    close('dlgAd'); paintAds();
+    if (r !== 'earned') toast(t(r === 'closed' ? 'adClosed' : 'adFailed'), 4000);
+    return r === 'earned' && game === g && !!g && !g.finished;
+  }
+  // Depois do resultado: anúncio entre telas, se for a hora. Nunca colado ao Santuário nem à recuperação.
+  async function afterWin(goOn, next) {
+    if (ADS.due && adsHere() && !(next && (next.special || next.recovery))) { open('dlgAd'); await ADS.between(); close('dlgAd'); }
+    goOn();
   }
 
   // Fila de avisos de desbloqueio (nível, medalha, avatar, pedra), mostrados um por vez.
@@ -7232,6 +7328,7 @@ body.terror .fmsg .fr { color: #f0e4cf; }
   });
   $('codeClose').addEventListener('click', () => close('dlgCode'));
   $('askYes').addEventListener('click', () => answer && answer(true));
+  $('askVideo').addEventListener('click', () => answer && answer('video'));
   $('askNo').addEventListener('click', () => answer && answer(false));
   $('levels').addEventListener('click', (e) => { const b = e.target.closest('.lvl'); if (b && !b.disabled) openScreens(+b.dataset.lv); });
   // Escolha de tela dentro do nível: continuar de onde parou ou treinar uma tela já concluída.
@@ -7264,13 +7361,20 @@ body.terror .fmsg .fr { color: #f0e4cf; }
   document.addEventListener('pointermove', dragMove, { passive: false });
   ['pointerup', 'pointercancel'].forEach((n) => document.addEventListener(n, peekEnd));
   $('board').addEventListener('contextmenu', (e) => e.preventDefault());
-  $('btnHint').addEventListener('click', () => {
+  let paidHints = null; // partida em que a pessoa já preferiu pagar com pontos: não pergunta de novo
+  $('btnHint').addEventListener('click', async () => {
     if (!game || game.finished || moveTimer || $('board').querySelector('.tile.hint')) return; // toque duplo não cobra duas dicas
-    const h = E.hint(game);
-    if (!h) { showStuck(); return; }
-    if (!cur.replay) { P.breakStreak(profile); missTiles(h); saveProfile(); }
+    if (!E.availablePairs(game).length) { showStuck(); return; }
+    let free = false;
+    if (canVideo() && paidHints !== game) {
+      const how = await ask(t('hint'), t('hintAsk'), t('hintCost'), t('adHint'));
+      if (!how || !game) return;
+      if (how === 'video') { if (!await watchVideo()) return; free = true; } else paidHints = game;
+    }
+    const h = E.hint(game, free);
+    if (!cur.replay) { if (!free) P.breakStreak(profile); missTiles(h); saveProfile(); }
     updateHUD(); updateScreenLabel(); saveRun();
-    h.forEach((tile) => { const el = tileEl(tile.id); el.classList.remove('hint'); void el.offsetWidth; el.classList.add('hint'); setTimeout(() => el.classList.remove('hint'), 2600); });
+    h.forEach((tile) => { const el = tileEl(tile.id); el.classList.remove('hint'); void el.offsetWidth; el.classList.toggle('long', free); el.classList.add('hint'); setTimeout(() => el.classList.remove('hint'), free ? 5800 : 2600); }); // voltando do vídeo, a dica brilha por mais tempo
   });
   function undoMove() {
     if (!game || game.finished || moveTimer || !E.undo(game)) return;
@@ -7280,7 +7384,9 @@ body.terror .fmsg .fr { color: #f0e4cf; }
   $('btnUndo').addEventListener('click', undoMove);
   $('btnShuffle').addEventListener('click', async () => {
     if (!game || game.finished || moveTimer) return;
-    if (await ask(t('shuffle'), t('shuffleAsk'), t('shuffleCost')) && game) doShuffle();
+    const how = await ask(t('shuffle'), t('shuffleAsk'), t('shuffleCost'), canVideo() ? t('adShuffle') : '');
+    if (!how || !game) return;
+    if (how !== 'video') doShuffle(); else if (await watchVideo()) doShuffle(true);
   });
   $('pauseRestart').addEventListener('click', async () => {
     if (!await ask(t('restart'), t('restartAsk'), t('restart')) || !game) return;
@@ -7288,13 +7394,15 @@ body.terror .fmsg .fr { color: #f0e4cf; }
   });
   $('pauseQuit').addEventListener('click', goLevels);
   $('btnMenu').addEventListener('click', () => { if (!moveTimer) goLevels(); });
-  $('btnNext').addEventListener('click', () => { close('dlgWin'); const ev = winEvents; winEvents = []; queue(ev, () => maybeAskPhone(() => { const lv = cur.lv; if (cur.replay) { goLevels(); openScreens(lv); } else { pullNext = true; enterLevel(lv); } })); });
-  $('btnWinMenu').addEventListener('click', () => { close('dlgWin'); const ev = winEvents; winEvents = []; queue(ev, () => maybeAskPhone(goLevels)); });
+  $('btnNext').addEventListener('click', () => { close('dlgWin'); const ev = winEvents; winEvents = []; queue(ev, () => maybeAskPhone(() => { const lv = cur.lv; afterWin(() => { if (cur.replay) { goLevels(); openScreens(lv); } else { pullNext = true; enterLevel(lv); } }, cur.replay ? null : P.nextScreen(profile, lv)); })); });
+  $('btnWinMenu').addEventListener('click', () => { close('dlgWin'); const ev = winEvents; winEvents = []; queue(ev, () => maybeAskPhone(() => afterWin(goLevels))); });
   $('phoneAdd').addEventListener('click', async () => { await addWidget(); $('phoneStep1').hidden = true; $('phoneStep2').hidden = false; });
   $('phoneSkip').addEventListener('click', () => { $('phoneStep1').hidden = true; $('phoneStep2').hidden = false; $('phoneNote').hidden = true; });
   $('phoneStep2').addEventListener('click', async (e) => { const b = e.target.closest('[data-rem]'); if (!b) return; await setReminders(+b.dataset.rem); phoneDone(); });
   $('btnAddWidget').addEventListener('click', () => { if (nativeGhost()) addWidget(); else { close('dlgSettings'); openPhone(() => { paintSettings(); open('dlgSettings'); }); } });
   $('btnStuckShuffle').addEventListener('click', () => { if (doShuffle()) close('dlgStuck'); else $('btnStuckShuffle').disabled = true; });
+  $('btnStuckVideo').addEventListener('click', async () => { if (await watchVideo() && doShuffle(true)) close('dlgStuck'); });
+  $('adPrivacy').addEventListener('click', () => ADS.showPrivacy());
   $('btnStuckUndo').addEventListener('click', () => { close('dlgStuck'); undoMove(); });
   $('btnStuckRestart').addEventListener('click', () => { close('dlgStuck'); startGame(cur, { fresh: true, lang: game.lang }); });
   $('btnStuckMenu').addEventListener('click', goLevels);
@@ -7404,12 +7512,13 @@ body.terror .fmsg .fr { color: #f0e4cf; }
     document.querySelector(`#${screen()} [data-back]`).click(); return true;
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && back()) e.preventDefault(); });
-  window.OK.app = { back, away(on) { nativeAway = !!on; presence(false); } }; // chamados pelo app Android (MainActivity)
+  window.OK.app = { back, away(on) { nativeAway = !!on; ADS.away(nativeAway); presence(false); } }; // chamados pelo app Android (MainActivity)
 
   applyTexts();
   setNormalBg();
   renderHome();
   restoreNative();
+  warmAds();
   if (nativeGhost()) setReminders(settings.reminders, true); // confere a permissão e marca os horários de novo
   if (R.account() && !R.expired()) cloudSync(); // traz o que foi jogado em outro aparelho
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // pede ao navegador para não apagar o progresso
